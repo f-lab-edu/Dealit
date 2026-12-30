@@ -1,4 +1,4 @@
-package f_lab_edu.dealit;
+package flab.dealit;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
