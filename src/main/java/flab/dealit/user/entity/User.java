@@ -23,6 +23,9 @@ public class User extends BaseDeletableEntity {
     private String password;
 
     @Column(unique = true, nullable = false, length = 50)
+    private String name;
+
+    @Column(unique = true, nullable = false, length = 50)
     private String nickname;
 
     @Enumerated(EnumType.STRING)
@@ -32,9 +35,10 @@ public class User extends BaseDeletableEntity {
     @Column(name = "locked", nullable = false)
     private boolean locked;
 
-    public User(String email, String password, String nickname, Role role, boolean locked) {
+    public User(String email, String password, String name, String nickname, Role role, boolean locked) {
         this.email = email;
         this.password = password;
+        this.name = name;
         this.nickname = nickname;
         this.role = role;
         this.locked = locked;
