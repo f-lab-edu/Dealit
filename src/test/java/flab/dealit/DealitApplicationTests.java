@@ -1,4 +1,4 @@
-package f_lab_edu.dealit;
+package flab.dealit;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
