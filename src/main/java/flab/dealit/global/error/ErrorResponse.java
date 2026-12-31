@@ -22,12 +22,9 @@ public class ErrorResponse {
         this.details = exception.getDetails();
     }
 
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)   // 비어 있으면 응답에서 생략
-    private Map<String, Object> details = new HashMap<>();
-
     public ErrorResponse(Exception exception) {
         this.exceptionName = exception.getClass().getSimpleName();
-        this.message = exception.getMessage();
+        this.message = BaseErrorCode.INTERNAL_SERVER_ERROR.getMessage();
         this.details = new HashMap<>();
     }
 }

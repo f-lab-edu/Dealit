@@ -1,9 +1,12 @@
 package flab.dealit.global.error;
 
+import lombok.Getter;
+
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
 
+@Getter
 public class BusinessException extends RuntimeException {
 
     private final ErrorCode errorCode;
