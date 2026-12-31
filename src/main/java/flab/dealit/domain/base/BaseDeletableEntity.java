@@ -1,4 +1,4 @@
-package flab.dealit.base;
+package flab.dealit.domain.base;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;

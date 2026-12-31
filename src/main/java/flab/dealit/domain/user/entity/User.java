@@ -1,6 +1,6 @@
-package flab.dealit.user.entity;
+package flab.dealit.domain.user.entity;
 
-import flab.dealit.base.BaseDeletableEntity;
+import flab.dealit.domain.base.BaseDeletableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -42,5 +42,15 @@ public class User extends BaseDeletableEntity {
         this.nickname = nickname;
         this.role = role;
         this.locked = locked;
+    }
+
+    public void updateRole(Role newRole) {
+        if (this.role != newRole) {
+            this.role = newRole;
+        }
+    }
+
+    public void updatePassword(String password) {
+        this.password = password;
     }
 }

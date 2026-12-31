@@ -1,4 +1,4 @@
-package flab.dealit.user.entity;
+package flab.dealit.domain.user.entity;
 
 public enum Role {
     USER,
