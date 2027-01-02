@@ -5,6 +5,7 @@ import flab.dealit.domain.user.dto.request.UserCreateRequest;
 import flab.dealit.domain.user.entity.Role;
 import flab.dealit.domain.user.entity.User;
 import flab.dealit.domain.user.exception.EmailAlreadyExistsException;
+import flab.dealit.domain.user.exception.UserNotFoundException;
 import flab.dealit.domain.user.mapper.UserMapper;
 import flab.dealit.domain.user.repository.UserRepository;
 import flab.dealit.domain.user.service.UserService;
@@ -13,6 +14,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -51,4 +54,14 @@ public class BasicUserService implements UserService {
         return userDto;
     }
 
+    //사용자 조회
+    @Transactional(readOnly = true)
+    @Override
+    public UserDto findUser(UUID userId) {
+        UserDto userDetail = userRepository.findById(userId)
+                .map(userMapper::toDto)
+                .orElseThrow(() -> UserNotFoundException.withId(userId));
+
+        return userDetail;
+    }
 }
